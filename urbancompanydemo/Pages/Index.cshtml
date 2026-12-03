@@ -1,0 +1,870 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Urban Company | Home Services";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        color: #24213a;
+        background: #fff;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 82px;
+        padding: 0 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #f0edf5;
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #7044bd;
+    }
+
+        .logo i {
+            margin-right: 7px;
+        }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .nav-links a:hover {
+            color: #7044bd;
+        }
+
+    .login-btn {
+        background: #7044bd;
+        color: white !important;
+        padding: 12px 25px;
+        border-radius: 9px;
+        transition: .3s;
+    }
+
+        .login-btn:hover {
+            background: #513091;
+        }
+
+    /* HERO */
+
+    .hero {
+        background: linear-gradient(120deg, #f8f5ff, #f0eaff);
+        padding: 85px 9%;
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        align-items: center;
+        min-height: 510px;
+        overflow: hidden;
+    }
+
+    .hero-label {
+        color: #7044bd;
+        background: white;
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+        line-height: 1.16;
+        letter-spacing: -2px;
+        color: #252039;
+        margin-bottom: 22px;
+    }
+
+        .hero h1 span {
+            color: #7044bd;
+        }
+
+    .hero p {
+        font-size: 16px;
+        color: #77718a;
+        line-height: 1.8;
+        max-width: 480px;
+        margin-bottom: 30px;
+    }
+
+    .search-box {
+        background: white;
+        display: flex;
+        max-width: 490px;
+        padding: 7px;
+        border-radius: 12px;
+        box-shadow: 0 12px 35px rgba(70,40,120,.10);
+    }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 13px;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        .search-box button {
+            border: none;
+            background: #7044bd;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .search-box button:hover {
+                background: #513091;
+            }
+
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        min-height: 320px;
+    }
+
+    .hero-circle {
+        width: 290px;
+        height: 290px;
+        border-radius: 50%;
+        background: linear-gradient(145deg,#8054ce,#56339b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 115px;
+        box-shadow: 0 25px 60px rgba(80,45,140,.25);
+    }
+
+    .floating-icon {
+        position: absolute;
+        width: 65px;
+        height: 65px;
+        border-radius: 17px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        color: #7044bd;
+        box-shadow: 0 10px 30px rgba(0,0,0,.09);
+    }
+
+    .float-one {
+        top: 20px;
+        right: 45px;
+    }
+
+    .float-two {
+        bottom: 20px;
+        left: 45px;
+    }
+
+    .float-three {
+        bottom: 40px;
+        right: 10px;
+    }
+
+    /* COMMON SECTION */
+
+    .section {
+        padding: 85px 9%;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 38px;
+        gap: 20px;
+    }
+
+        .section-header h2 {
+            font-size: 31px;
+            letter-spacing: -.7px;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: #898397;
+            font-size: 14px;
+        }
+
+    .view-all {
+        color: #7044bd;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    /* CATEGORIES */
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 20px;
+    }
+
+    .category-card {
+        background: #fff;
+        border: 1px solid #eeeaf5;
+        border-radius: 16px;
+        padding: 30px 15px;
+        text-align: center;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            border-color: #d5c2f4;
+            box-shadow: 0 15px 35px rgba(80,45,140,.09);
+        }
+
+    .category-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+        background: #f3edff;
+        color: #7044bd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto auto 19px;
+        font-size: 30px;
+    }
+
+    .category-card h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .category-card p {
+        color: #9993a5;
+        font-size: 12px;
+    }
+
+    /* PROMOTION */
+
+    .promotion {
+        margin: 0 9%;
+        border-radius: 22px;
+        background: linear-gradient(110deg,#59359e,#8056cb);
+        padding: 48px 55px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .promotion h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .promotion p {
+            color: #e5dafa;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .promotion button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #603aab;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+    .promotion-icon {
+        font-size: 105px;
+        color: rgba(255,255,255,.2);
+        padding-right: 45px;
+    }
+
+    /* POPULAR SERVICES */
+
+    .popular {
+        background: #faf9fc;
+        margin-top: 85px;
+    }
+
+    .popular-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 24px;
+    }
+
+    .popular-card {
+        background: white;
+        border-radius: 17px;
+        border: 1px solid #eeeaf5;
+        padding: 30px;
+        transition: .3s;
+    }
+
+        .popular-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,.06);
+        }
+
+    .popular-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 17px;
+        background: #f3edff;
+        color: #7044bd;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 27px;
+        margin-bottom: 22px;
+    }
+
+    .popular-card h3 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .popular-card p {
+        font-size: 13px;
+        color: #898397;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .service-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #f0edf5;
+        padding-top: 17px;
+        font-size: 13px;
+    }
+
+    .rating {
+        color: #e8a22b;
+    }
+
+    .price {
+        font-weight: 700;
+    }
+
+    /* FEATURES */
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 35px;
+        text-align: center;
+        margin-top: 45px;
+    }
+
+    .feature i {
+        color: #7044bd;
+        font-size: 35px;
+        margin-bottom: 20px;
+    }
+
+    .feature h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .feature p {
+        font-size: 13px;
+        color: #898397;
+        line-height: 1.8;
+    }
+
+    /* FOOTER */
+
+    footer {
+        background: #211d30;
+        color: white;
+        padding: 60px 9% 25px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+    }
+
+    footer h2 {
+        color: #b99aef;
+        margin-bottom: 17px;
+    }
+
+    footer h3 {
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+
+    footer p, footer a {
+        color: #aaa5b8;
+        font-size: 13px;
+        line-height: 2.3;
+        display: block;
+    }
+
+        footer a:hover {
+            color: white;
+        }
+
+    .social {
+        display: flex;
+        gap: 20px;
+        font-size: 19px;
+        margin-top: 15px;
+    }
+
+    .copyright {
+        border-top: 1px solid #403a50;
+        margin-top: 40px;
+        padding-top: 22px;
+        text-align: center;
+        color: #9993a5;
+        font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @@media(max-width: 850px) {
+        .navbar {
+            padding: 15px 5%;
+            height: auto;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .nav-links {
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero {
+            grid-template-columns: 1fr;
+            padding: 60px 7%;
+        }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+        .category-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .popular-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .promotion {
+            padding: 35px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media(max-width: 500px) {
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        .hero-circle {
+            width: 210px;
+            height: 210px;
+            font-size: 85px;
+        }
+
+        .section {
+            padding: 55px 6%;
+        }
+
+        .section-header {
+            align-items: start;
+            flex-direction: column;
+        }
+
+        .promotion {
+            margin: 0 5%;
+        }
+
+        .promotion-icon {
+            display: none;
+        }
+
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+            font-size: 12px;
+        }
+    }
+</style>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <a href="#" class="logo">
+        <i class="fa-solid fa-house-chimney"></i> urbancompany
+    </a>
+
+    <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#popular">Popular</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="login-btn">Login / Sign Up</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div>
+        <div class="hero-label">
+            <i class="fa-solid fa-sparkles"></i>
+            YOUR HOME, OUR PRIORITY
+        </div>
+
+        <h1>
+            We make your<br />
+            home <span>beautiful.</span>
+        </h1>
+
+        <p>
+            Discover trusted professionals for every corner
+            of your home. From cleaning to repairs,
+            experience convenience at your fingertips.
+        </p>
+
+        <div class="search-box">
+            <input type="text" placeholder="What service do you need?" />
+            <button type="button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Explore
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-circle">
+            <i class="fa-solid fa-house-chimney"></i>
+        </div>
+
+        <div class="floating-icon float-one">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+        </div>
+
+        <div class="floating-icon float-two">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+
+        <div class="floating-icon float-three">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="section-header">
+        <div>
+            <h2>Explore Our Services</h2>
+            <p>Professional care for everything you need.</p>
+        </div>
+        <a href="#popular" class="view-all">View all services →</a>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-broom"></i>
+            </div>
+            <h3>Home Cleaning</h3>
+            <p>Fresh & spotless homes</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-snowflake"></i>
+            </div>
+            <h3>AC Services</h3>
+            <p>Cooling care & repair</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-faucet"></i>
+            </div>
+            <h3>Plumbing</h3>
+            <p>Quick home repairs</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>Electrician</h3>
+            <p>Safe electrical solutions</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-paint-roller"></i>
+            </div>
+            <h3>Painting</h3>
+            <p>Beautiful wall finishes</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-couch"></i>
+            </div>
+            <h3>Furniture</h3>
+            <p>Furniture repair & assembly</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-spa"></i>
+            </div>
+            <h3>Salon & Spa</h3>
+            <p>Beauty at your doorstep</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-hammer"></i>
+            </div>
+            <h3>Carpentry</h3>
+            <p>Expert woodwork</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROMOTION -->
+
+<section class="promotion">
+    <div>
+        <h2>A cleaner home starts here.</h2>
+        <p>Give your home the care and attention it deserves.</p>
+        <button onclick="location.href='#services'">
+            Book a Service <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <div class="promotion-icon">
+        <i class="fa-solid fa-house-circle-check"></i>
+    </div>
+</section>
+
+<!-- POPULAR -->
+
+<section class="section popular" id="popular">
+
+    <div class="section-header">
+        <div>
+            <h2>Popular Right Now</h2>
+            <p>Customer favourites, selected for you.</p>
+        </div>
+        <a href="#services" class="view-all">Explore more →</a>
+    </div>
+
+    <div class="popular-grid">
+
+        <div class="popular-card">
+            <div class="popular-icon">
+                <i class="fa-solid fa-broom"></i>
+            </div>
+            <h3>Full Home Cleaning</h3>
+            <p>
+                Deep cleaning for every room with
+                professional cleaning experts.
+            </p>
+            <div class="service-info">
+                <span class="rating">
+                    <i class="fa-solid fa-star"></i> 4.8
+                </span>
+                <span class="price">From ₹999</span>
+            </div>
+        </div>
+
+        <div class="popular-card">
+            <div class="popular-icon">
+                <i class="fa-solid fa-snowflake"></i>
+            </div>
+            <h3>AC Repair & Service</h3>
+            <p>
+                Keep your AC running smoothly with
+                expert maintenance.
+            </p>
+            <div class="service-info">
+                <span class="rating">
+                    <i class="fa-solid fa-star"></i> 4.9
+                </span>
+                <span class="price">From ₹499</span>
+            </div>
+        </div>
+
+        <div class="popular-card">
+            <div class="popular-icon">
+                <i class="fa-solid fa-faucet"></i>
+            </div>
+            <h3>Plumbing Services</h3>
+            <p>
+                Reliable solutions for leaks,
+                fittings and plumbing issues.
+            </p>
+            <div class="service-info">
+                <span class="rating">
+                    <i class="fa-solid fa-star"></i> 4.7
+                </span>
+                <span class="price">From ₹199</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY US -->
+
+<section class="section" id="about">
+
+    <div style="text-align:center">
+        <h2 style="font-size:31px;margin-bottom:12px">
+            Why Choose Us?
+        </h2>
+        <p style="color:#898397">
+            Quality, trust and convenience in every booking.
+        </p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Trusted Professionals</h3>
+            <p>
+                Verified professionals committed to
+                delivering quality service.
+            </p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-medal"></i>
+            <h3>Quality Guaranteed</h3>
+            <p>
+                Professional service with attention
+                to every little detail.
+            </p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Easy Booking</h3>
+            <p>
+                Book your preferred service at
+                a convenient time.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-grid">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-house-chimney"></i>
+                urbancompany
+            </h2>
+            <p>
+                Making everyday living better through
+                reliable and professional home services.
+            </p>
+
+            <div class="social">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#services">Our Services</a>
+            <a href="#popular">Popular Services</a>
+            <a href="#about">About Us</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <a href="#contact">Contact Us</a>
+            <a href="#contact">Help Center</a>
+            <a href="#contact">Privacy Policy</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Urban Company Demo. All rights reserved.
+    </div>
+
+</footer>

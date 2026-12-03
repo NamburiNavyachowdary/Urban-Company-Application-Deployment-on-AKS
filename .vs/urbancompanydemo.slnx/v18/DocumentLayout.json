@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\nambu\\OneDrive\\Documents\\urbancompanydemo\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{91108455-F1E2-DF03-F12C-CDE69AE26438}|urbancompanydemo\\urbancompanydemo.csproj|c:\\users\\nambu\\onedrive\\documents\\urbancompanydemo\\urbancompanydemo\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{91108455-F1E2-DF03-F12C-CDE69AE26438}|urbancompanydemo\\urbancompanydemo.csproj|solutionrelative:urbancompanydemo\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\nambu\\OneDrive\\Documents\\urbancompanydemo\\urbancompanydemo\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "urbancompanydemo\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\nambu\\OneDrive\\Documents\\urbancompanydemo\\urbancompanydemo\\Pages\\Index.cshtml",
+              "RelativeToolTip": "urbancompanydemo\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-27T08:43:47.152Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
